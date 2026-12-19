@@ -1,45 +1,43 @@
 # Hand Gesture Recognition
 
-This project uses MediaPipe hand landmarks to identify hand gestures from a webcam feed. The program detects 21 hand landmarks and uses their positions to interpret supported gestures.
+This webcam demo uses MediaPipe to detect hand landmarks and OpenCV to display a gesture label.
 
 ## Supported gestures
-
-The current demo is configured to recognize gestures such as:
 
 - Thumbs Up
 - Victory
 - Open Palm
+- Fist
+
+Other hand positions are shown as Unknown.
+
+## How it works
+
+1. OpenCV captures frames from the webcam.
+2. MediaPipe detects hand landmarks in each frame.
+3. The program checks landmark positions to estimate which fingers are extended.
+4. A small set of geometric rules maps the finger positions to a gesture label.
 
 ## Requirements
 
-- Python
+- Python 3.10+
 - OpenCV
 - MediaPipe
 
-Install the dependencies:
+Install dependencies:
 
 ```bash
-python -m pip install opencv-python mediapipe
+python -m pip install -r requirements.txt
 ```
 
 ## Run
-
-From the repository directory:
 
 ```bash
 python SCT_04.py
 ```
 
-Allow the application to access the webcam. A window should display the camera feed and the detected hand landmarks or gesture label.
+Allow webcam access and show one hand in front of the camera. Press Q to close the window.
 
-## How it works
+## Limitations
 
-1. OpenCV reads frames from the webcam.
-2. MediaPipe detects the hand and returns landmark coordinates.
-3. The program uses the landmark positions to determine the configured gesture.
-4. The detected result is drawn on the video frame.
-
-## Notes
-
-This is a webcam demonstration. Recognition depends on lighting, camera quality, hand position, and the gesture rules used in the implementation. The supported gestures and detection logic are determined by the source code.
-
+This is a basic gesture demo, not a sign-language translation system. Recognition depends on hand orientation, lighting, camera position, and the landmark rules. It recognizes only the gestures listed above.
