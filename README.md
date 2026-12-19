@@ -1,21 +1,45 @@
-ma# SkillCraft ML Task 4: Hand Gesture Recognition
+# Hand Gesture Recognition
 
-## 📌 Project Description
-This project is part of my **SkillCraft Technology Machine Learning Internship**. It uses **Google’s MediaPipe AI** to recognize hand gestures in real-time. Instead of using a manual dataset, I implemented a pre-trained Google model that identifies 21 hand landmarks to classify gestures like Thumbs Up, Victory, and Open Palm via a webcam.
+This project uses MediaPipe hand landmarks to identify hand gestures from a webcam feed. The program detects 21 hand landmarks and uses their positions to interpret supported gestures.
 
-## ⚙️ Setup
-To run this project, ensure you have **Python** installed.
+## Supported gestures
 
-1. **Clone the repository:**
-   git clone https://github.com
-   cd SCT_ML_04
+The current demo is configured to recognize gestures such as:
 
-Install required libraries:
-bash
-pip install opencv-python mediapipe
+- Thumbs Up
+- Victory
+- Open Palm
 
-🚀 How to Run
-Run the Python script using the following command:
+## Requirements
+
+- Python
+- OpenCV
+- MediaPipe
+
+Install the dependencies:
+
+```bash
+python -m pip install opencv-python mediapipe
+```
+
+## Run
+
+From the repository directory:
+
+```bash
 python SCT_04.py
+```
 
-A window will open showing your webcam feed. It will automatically detect your hand landmarks and display the recognized gesture on the screen.
+Allow the application to access the webcam. A window should display the camera feed and the detected hand landmarks or gesture label.
+
+## How it works
+
+1. OpenCV reads frames from the webcam.
+2. MediaPipe detects the hand and returns landmark coordinates.
+3. The program uses the landmark positions to determine the configured gesture.
+4. The detected result is drawn on the video frame.
+
+## Notes
+
+This is a webcam demonstration. Recognition depends on lighting, camera quality, hand position, and the gesture rules used in the implementation. The supported gestures and detection logic are determined by the source code.
+
